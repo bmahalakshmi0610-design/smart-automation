@@ -1,0 +1,2635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Smart Civic Connect</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Segoe UI,Arial,sans-serif;
+}
+
+body{
+    min-height:100vh;
+    background:#eef4f8;
+    color:#172033;
+}
+
+button,input,textarea,select{
+    font:inherit;
+}
+
+.header{
+    height:75px;
+    background:white;
+    border-bottom:1px solid #dfe7ef;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 7%;
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    font-size:20px;
+    font-weight:800;
+    color:#123b63;
+}
+
+.logo-box{
+    width:42px;
+    height:42px;
+    border-radius:12px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:white;
+    font-weight:800;
+    background:linear-gradient(135deg,#1261a0,#16a6a0);
+}
+
+.language{
+    padding:9px 13px;
+    border:1px solid #d7e0e9;
+    border-radius:8px;
+    background:white;
+    cursor:pointer;
+}
+
+.progress-container{
+    background:white;
+    padding:20px 8%;
+    border-bottom:1px solid #e4ebf2;
+}
+
+.progress-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:12px;
+}
+
+.progress-title{
+    font-size:14px;
+    font-weight:700;
+    color:#426078;
+}
+
+.step-text{
+    font-size:13px;
+    color:#75879a;
+}
+
+.progress-bar{
+    height:7px;
+    width:100%;
+    background:#e5edf3;
+    border-radius:20px;
+    overflow:hidden;
+}
+
+.progress-fill{
+    height:100%;
+    width:16.66%;
+    background:linear-gradient(90deg,#1261a0,#17aaa2);
+    transition:.4s;
+}
+
+.main{
+    min-height:calc(100vh - 135px);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:40px 20px;
+}
+
+.page{
+    display:none;
+    width:100%;
+    max-width:850px;
+    animation:pageIn .35s ease;
+}
+
+.page.active{
+    display:block;
+}
+
+@keyframes pageIn{
+    from{
+        opacity:0;
+        transform:translateX(25px);
+    }
+    to{
+        opacity:1;
+        transform:translateX(0);
+    }
+}
+
+.card{
+    background:white;
+    border-radius:22px;
+    padding:42px;
+    box-shadow:0 20px 60px rgba(22,52,82,.10);
+    border:1px solid #e2eaf1;
+}
+
+.welcome{
+    text-align:center;
+    padding:55px 40px;
+}
+
+.welcome-icon{
+    width:90px;
+    height:90px;
+    margin:0 auto 25px;
+    border-radius:25px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:42px;
+    color:white;
+    background:linear-gradient(135deg,#1261a0,#17aaa2);
+    box-shadow:0 15px 35px rgba(18,97,160,.25);
+}
+
+.welcome h1{
+    font-size:43px;
+    color:#123b63;
+    margin-bottom:15px;
+}
+
+.highlight{
+    color:#10a09b;
+}
+
+.welcome p{
+    max-width:620px;
+    margin:auto;
+    color:#687c91;
+    line-height:1.7;
+}
+
+.feature-row{
+    display:flex;
+    justify-content:center;
+    gap:15px;
+    margin:30px 0;
+    flex-wrap:wrap;
+}
+
+.mini-feature{
+    padding:11px 16px;
+    border-radius:30px;
+    background:#edf8f8;
+    color:#087f83;
+    font-size:13px;
+    font-weight:700;
+}
+
+.page-heading{
+    margin-bottom:30px;
+}
+
+.page-heading h2{
+    color:#123b63;
+    font-size:30px;
+    margin-bottom:8px;
+}
+
+.page-heading p{
+    color:#718398;
+    line-height:1.6;
+}
+
+.form-group{
+    margin-bottom:20px;
+}
+
+.form-group label{
+    display:block;
+    margin-bottom:8px;
+    font-weight:700;
+    font-size:14px;
+    color:#344b63;
+}
+
+.required{
+    color:#dc3838;
+}
+
+input,textarea,select{
+    width:100%;
+    padding:14px 15px;
+    border:1px solid #d7e1eb;
+    border-radius:10px;
+    outline:none;
+    background:#fbfdff;
+    transition:.2s;
+}
+
+input:focus,textarea:focus,select:focus{
+    border-color:#159fa0;
+    box-shadow:0 0 0 3px rgba(21,159,160,.10);
+}
+
+textarea{
+    min-height:140px;
+    resize:vertical;
+}
+
+.two-column{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:18px;
+}
+
+.buttons{
+    display:flex;
+    justify-content:space-between;
+    margin-top:30px;
+    gap:15px;
+}
+
+.btn{
+    border:none;
+    padding:13px 24px;
+    border-radius:10px;
+    font-weight:750;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.btn:hover{
+    transform:translateY(-2px);
+}
+
+.back{
+    background:#edf2f6;
+    color:#455c72;
+}
+
+.next{
+    background:linear-gradient(135deg,#1261a0,#119f9c);
+    color:white;
+}
+
+.submit{
+    background:linear-gradient(135deg,#078b5d,#16aa72);
+    color:white;
+}
+
+.warning{
+    display:none;
+    margin-top:15px;
+    padding:13px 15px;
+    border-radius:10px;
+    background:#fff3f3;
+    border:1px solid #f2cccc;
+    color:#c62828;
+    font-size:13px;
+    font-weight:650;
+}
+
+.warning.show{
+    display:block;
+    animation:shake .3s;
+}
+
+@keyframes shake{
+    0%{transform:translateX(0)}
+    25%{transform:translateX(-5px)}
+    50%{transform:translateX(5px)}
+    75%{transform:translateX(-5px)}
+    100%{transform:translateX(0)}
+}
+
+.input-options{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:12px;
+    margin-bottom:20px;
+}
+
+.option{
+    padding:18px;
+    border:1px solid #dce5ed;
+    border-radius:12px;
+    text-align:center;
+    cursor:pointer;
+    background:white;
+    transition:.2s;
+}
+
+.option:hover{
+    border-color:#159fa0;
+    background:#f2fbfb;
+}
+
+.option.active{
+    border-color:#159fa0;
+    background:#eaf8f8;
+    color:#087f83;
+    font-weight:750;
+}
+
+.ai-box{
+    padding:25px;
+    background:#f1fbfa;
+    border:1px solid #c9eae6;
+    border-radius:16px;
+}
+
+.ai-title{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:20px;
+}
+
+.confidence{
+    color:#078b68;
+    font-weight:800;
+}
+
+.ai-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:13px;
+}
+
+.ai-item{
+    background:white;
+    padding:15px;
+    border-radius:10px;
+}
+
+.ai-item small{
+    color:#7a8b9c;
+}
+
+.ai-item strong{
+    display:block;
+    margin-top:5px;
+    color:#193e5f;
+}
+
+.duplicate{
+    margin-top:18px;
+    padding:18px;
+    background:#fff8e8;
+    border:1px solid #f0d58c;
+    border-radius:12px;
+}
+
+.master{
+    margin-top:8px;
+    font-weight:800;
+    color:#a96d00;
+}
+
+.integration-box{
+    background:#081f38;
+    color:white;
+    padding:28px;
+    border-radius:18px;
+    text-align:center;
+}
+
+.integration-icon{
+    font-size:40px;
+    margin-bottom:12px;
+}
+
+.integration-flow{
+    display:grid;
+    grid-template-columns:1fr 1.3fr 1fr;
+    align-items:center;
+    gap:15px;
+    margin-top:25px;
+}
+
+.department{
+    padding:16px;
+    border-radius:10px;
+    background:rgba(255,255,255,.08);
+    border:1px solid rgba(255,255,255,.12);
+    margin:7px 0;
+}
+
+.hub{
+    padding:25px;
+    border-radius:15px;
+    background:linear-gradient(135deg,#1261a0,#0b9996);
+}
+
+.connected{
+    color:#6bf0ae;
+    font-size:12px;
+    margin-top:5px;
+    display:block;
+}
+
+.review{
+    display:grid;
+    gap:12px;
+}
+
+.review-row{
+    display:flex;
+    justify-content:space-between;
+    gap:20px;
+    padding:15px;
+    background:#f7fafc;
+    border-radius:10px;
+}
+
+.review-row span{
+    color:#75879a;
+}
+
+.review-row strong{
+    color:#193e5f;
+    text-align:right;
+}
+
+.success{
+    text-align:center;
+    padding:50px 30px;
+}
+
+.success-icon{
+    width:85px;
+    height:85px;
+    border-radius:50%;
+    margin:0 auto 20px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:42px;
+    background:#e4f9ed;
+    color:#078b5d;
+}
+
+.success h2{
+    color:#123b63;
+    font-size:32px;
+    margin-bottom:12px;
+}
+
+.complaint-id{
+    display:inline-block;
+    margin:20px 0;
+    padding:14px 22px;
+    border-radius:10px;
+    background:#edf8f8;
+    color:#087f83;
+    font-weight:900;
+    letter-spacing:1px;
+}
+
+/* PHOTO AREA */
+
+.photo-area{
+    display:none;
+    margin-top:15px;
+    padding:20px;
+    border:2px dashed #b9d8dd;
+    border-radius:15px;
+    text-align:center;
+    background:#f7ffff;
+}
+
+.photo-area.show{
+    display:block;
+}
+
+.photo-preview{
+    max-width:100%;
+    max-height:250px;
+    margin-top:15px;
+    border-radius:12px;
+    display:none;
+}
+
+.photo-label{
+    display:inline-block;
+    padding:12px 20px;
+    border-radius:10px;
+    background:#1261a0;
+    color:white;
+    cursor:pointer;
+}
+
+#photoFile{
+    display:none;
+}
+
+/* VOICE STATUS */
+
+.voice-status{
+    display:none;
+    margin-top:15px;
+    padding:14px;
+    border-radius:12px;
+    background:#eef8ff;
+    border:1px solid #c7e3f5;
+    color:#1261a0;
+    text-align:center;
+    font-weight:700;
+}
+
+.voice-status.show{
+    display:block;
+}
+
+/* LANGUAGE MESSAGE */
+
+.language-message{
+    position:fixed;
+    top:90px;
+    right:20px;
+    z-index:1000;
+    padding:14px 20px;
+    background:#123b63;
+    color:white;
+    border-radius:12px;
+    box-shadow:0 10px 30px rgba(0,0,0,.15);
+    display:none;
+}
+
+@media(max-width:700px){
+
+    .header{
+        padding:0 20px;
+    }
+
+    .logo{
+        font-size:16px;
+    }
+
+    .progress-container{
+        padding:18px 20px;
+    }
+
+    .card{
+        padding:25px 20px;
+    }
+
+    .welcome{
+        padding:35px 20px;
+    }
+
+    .welcome h1{
+        font-size:34px;
+    }
+
+    .two-column{
+        grid-template-columns:1fr;
+    }
+
+    .input-options{
+        grid-template-columns:1fr;
+    }
+
+    .ai-grid{
+        grid-template-columns:1fr;
+    }
+
+    .integration-flow{
+        grid-template-columns:1fr;
+    }
+
+    .buttons{
+        flex-direction:column-reverse;
+    }
+
+    .btn{
+        width:100%;
+    }
+
+    .review-row{
+        flex-direction:column;
+        gap:5px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header class="header">
+
+<div class="logo">
+
+<div class="logo-box">
+SC
+</div>
+
+<span data-i18n="logo">
+Smart Civic Connect
+</span>
+
+</div>
+
+<select class="language" id="languageSelect"
+onchange="changeLanguage(this.value)">
+
+<option value="en">English</option>
+<option value="ta">தமிழ்</option>
+<option value="hi">हिन्दी</option>
+<option value="mr">मराठी</option>
+
+</select>
+
+</header>
+
+
+<div class="language-message" id="languageMessage"></div>
+
+
+<div class="progress-container">
+
+<div class="progress-top">
+
+<div class="progress-title"
+data-i18n="service">
+Smart Civic Service
+</div>
+
+<div class="step-text" id="stepText">
+Step 1 of 6
+</div>
+
+</div>
+
+<div class="progress-bar">
+
+<div class="progress-fill" id="progressFill"></div>
+
+</div>
+
+</div>
+
+
+<main class="main">
+
+
+<!-- PAGE 1 -->
+
+<section class="page active" id="page1">
+
+<div class="card welcome">
+
+<div class="welcome-icon">
+🏛️
+</div>
+
+<h1>
+<span data-i18n="smart">Smart</span>
+<span class="highlight" data-i18n="civic">Civic Connect</span>
+</h1>
+
+<p data-i18n="welcomeText">
+One citizen, one interface and a connected government service journey.
+Report your civic issue and let our intelligent workflow guide it to the right department.
+</p>
+
+<div class="feature-row">
+
+<div class="mini-feature" data-i18n="aiFeature">
+🧠 AI Assisted
+</div>
+
+<div class="mini-feature" data-i18n="workflowFeature">
+🔗 Connected Workflow
+</div>
+
+<div class="mini-feature" data-i18n="multiFeature">
+🌐 Multilingual
+</div>
+
+<div class="mini-feature" data-i18n="trackingFeature">
+📊 Transparent Tracking
+</div>
+
+</div>
+
+<div class="buttons">
+
+<div></div>
+
+<button class="btn next"
+onclick="nextPage(1)"
+data-i18n="start">
+Start Service →
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- PAGE 2 -->
+
+<section class="page" id="page2">
+
+<div class="card">
+
+<div class="page-heading">
+
+<h2 data-i18n="citizenTitle">
+👤 Citizen Details
+</h2>
+
+<p data-i18n="citizenDesc">
+Please provide your basic information to continue.
+</p>
+
+</div>
+
+
+<div class="two-column">
+
+<div class="form-group">
+
+<label>
+<span data-i18n="fullName">Full Name</span>
+<span class="required">*</span>
+</label>
+
+<input id="name"
+type="text"
+data-placeholder="namePlaceholder"
+placeholder="Enter your full name">
+
+</div>
+
+
+<div class="form-group">
+
+<label>
+<span data-i18n="mobile">Mobile Number</span>
+<span class="required">*</span>
+</label>
+
+<input id="mobile"
+type="tel"
+maxlength="10"
+data-placeholder="mobilePlaceholder"
+placeholder="Enter 10 digit mobile number">
+
+</div>
+
+</div>
+
+
+<div class="two-column">
+
+<div class="form-group">
+
+<label>
+<span data-i18n="district">District</span>
+<span class="required">*</span>
+</label>
+
+<input id="district"
+type="text"
+data-placeholder="districtPlaceholder"
+placeholder="Enter district">
+
+</div>
+
+
+<div class="form-group">
+
+<label>
+<span data-i18n="area">Ward / Area</span>
+<span class="required">*</span>
+</label>
+
+<input id="area"
+type="text"
+data-placeholder="areaPlaceholder"
+placeholder="Enter ward or area">
+
+</div>
+
+</div>
+
+
+<div class="form-group">
+
+<label data-i18n="preferredLanguage">
+Preferred Communication Language
+</label>
+
+<select id="preferredLanguage">
+
+<option value="" data-i18n="selectLanguage">
+Select Language
+</option>
+
+<option value="ta">தமிழ்</option>
+<option value="en">English</option>
+<option value="hi">हिन्दी</option>
+<option value="mr">मराठी</option>
+
+</select>
+
+</div>
+
+
+<div class="warning" id="warning2"></div>
+
+
+<div class="buttons">
+
+<button class="btn back"
+onclick="previousPage()"
+data-i18n="back">
+← Back
+</button>
+
+<button class="btn next"
+onclick="validatePage2()"
+data-i18n="continue">
+Continue →
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- PAGE 3 -->
+
+<section class="page" id="page3">
+
+<div class="card">
+
+<div class="page-heading">
+
+<h2 data-i18n="reportTitle">
+📝 Report Your Issue
+</h2>
+
+<p data-i18n="reportDesc">
+Describe your problem in your own words. You do not need to know the responsible department.
+</p>
+
+</div>
+
+
+<div class="input-options">
+
+<div class="option active"
+onclick="selectOption(this)"
+data-i18n="type">
+✍️
+<br>
+Type
+</div>
+
+<div class="option"
+onclick="voiceInput()"
+data-i18n="voice">
+🎙️
+<br>
+Voice
+</div>
+
+<div class="option"
+onclick="photoInput()"
+data-i18n="photo">
+📷
+<br>
+Photo
+</div>
+
+</div>
+
+
+<div class="voice-status" id="voiceStatus"></div>
+
+
+<div class="photo-area" id="photoArea">
+
+<strong data-i18n="photoUploadTitle">
+📷 Upload Complaint Photo
+</strong>
+
+<p style="margin:8px 0;color:#718398"
+data-i18n="photoUploadDesc">
+Upload a photo showing the civic issue.
+</p>
+
+<label for="photoFile"
+class="photo-label"
+data-i18n="choosePhoto">
+Choose Photo
+</label>
+
+<input type="file"
+id="photoFile"
+accept="image/*"
+onchange="previewPhoto(event)">
+
+<img id="photoPreview"
+class="photo-preview">
+
+</div>
+
+
+<div class="form-group">
+
+<label>
+<span data-i18n="complaintDescription">
+Complaint Description
+</span>
+
+<span class="required">*</span>
+
+</label>
+
+<textarea id="complaint"
+data-placeholder="complaintPlaceholder"
+placeholder="Example: Street light near our college has not been working for three days."></textarea>
+
+</div>
+
+
+<div class="form-group">
+
+<label>
+<span data-i18n="exactLocation">
+Exact Location
+</span>
+
+<span class="required">*</span>
+
+</label>
+
+<input id="complaintLocation"
+data-placeholder="locationPlaceholder"
+placeholder="Enter the location of the problem">
+
+</div>
+
+
+<div class="form-group">
+
+<label data-i18n="categoryOptional">
+Issue Category (Optional)
+</label>
+
+<select id="category">
+
+<option value="" data-i18n="aiIdentify">
+Let AI identify the category
+</option>
+
+<option value="road" data-i18n="road">Road</option>
+<option value="water" data-i18n="water">Water</option>
+<option value="streetlight" data-i18n="streetLight">Street Light</option>
+<option value="garbage" data-i18n="garbage">Garbage</option>
+<option value="drainage" data-i18n="drainage">Drainage</option>
+<option value="other" data-i18n="other">Other</option>
+
+</select>
+
+</div>
+
+
+<div class="warning" id="warning3"></div>
+
+
+<div class="buttons">
+
+<button class="btn back"
+onclick="previousPage()"
+data-i18n="back">
+← Back
+</button>
+
+<button class="btn next"
+onclick="validatePage3()"
+data-i18n="analyze">
+Analyze Complaint →
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- PAGE 4 -->
+
+<section class="page" id="page4">
+
+<div class="card">
+
+<div class="page-heading">
+
+<h2 data-i18n="aiTitle">
+🤖 AI Analysis
+</h2>
+
+<p data-i18n="aiDesc">
+The system has converted the citizen's complaint into structured information.
+</p>
+
+</div>
+
+
+<div class="ai-box">
+
+<div class="ai-title">
+
+<strong data-i18n="aiComplete">
+AI Analysis Complete
+</strong>
+
+<span class="confidence">
+94% <span data-i18n="confidence">Confidence</span>
+</span>
+
+</div>
+
+
+<div class="ai-grid">
+
+<div class="ai-item">
+
+<small data-i18n="detectedCategory">
+Detected Category
+</small>
+
+<strong id="aiCategory">
+💡 Street Light
+</strong>
+
+</div>
+
+
+<div class="ai-item">
+
+<small data-i18n="priority">
+Priority
+</small>
+
+<strong style="color:#c62828"
+data-i18n="high">
+🔴 High
+</strong>
+
+</div>
+
+
+<div class="ai-item">
+
+<small data-i18n="department">
+Recommended Department
+</small>
+
+<strong id="aiDepartment">
+⚡ Electricity Department
+</strong>
+
+</div>
+
+
+<div class="ai-item">
+
+<small data-i18n="location">
+Location
+</small>
+
+<strong id="aiLocation">
+📍 Ward Area
+</strong>
+
+</div>
+
+</div>
+
+
+<div class="duplicate">
+
+<strong data-i18n="relatedIssue">
+🔍 Related Issue Detection
+</strong>
+
+<p style="margin-top:8px;color:#6d7785"
+data-i18n="similarComplaints">
+The system found similar complaints near the reported location.
+</p>
+
+<div class="master">
+
+<span id="relatedText">
+18 related complaints → 1 Master Civic Issue
+</span>
+
+<br>
+
+<span data-i18n="masterId">
+Master Issue ID:
+</span>
+
+SC1024
+
+</div>
+
+</div>
+
+</div>
+
+
+<div class="warning" id="warning4"></div>
+
+
+<div class="buttons">
+
+<button class="btn back"
+onclick="previousPage()"
+data-i18n="back">
+← Back
+</button>
+
+<button class="btn next"
+onclick="nextPage(4)"
+data-i18n="confirmIntegrate">
+Confirm & Integrate →
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- PAGE 5 -->
+
+<section class="page" id="page5">
+
+<div class="card">
+
+<div class="page-heading">
+
+<h2 data-i18n="integrationTitle">
+🔗 Government Integration
+</h2>
+
+<p data-i18n="integrationDesc">
+Your issue is being prepared for routing through the connected departmental workflow.
+</p>
+
+</div>
+
+
+<div class="integration-box">
+
+<div class="integration-icon">
+🔗
+</div>
+
+<h2 data-i18n="hubTitle">
+Smart Integration Hub
+</h2>
+
+<p style="margin-top:8px;color:#c9e9ec"
+data-i18n="hubDesc">
+Connecting the complaint with the responsible department.
+</p>
+
+
+<div class="integration-flow">
+
+
+<div>
+
+<div class="department">
+💧 <span data-i18n="water">Water</span>
+<span class="connected" data-i18n="available">
+● Available
+</span>
+</div>
+
+<div class="department">
+🛣️ <span data-i18n="roads">Roads</span>
+<span class="connected" data-i18n="available">
+● Available
+</span>
+</div>
+
+<div class="department">
+🧹 <span data-i18n="sanitation">Sanitation</span>
+<span class="connected" data-i18n="available">
+● Available
+</span>
+</div>
+
+</div>
+
+
+<div class="hub">
+
+<h3>
+SC1024
+</h3>
+
+<p style="margin-top:8px"
+data-i18n="aiRouted">
+AI Routed Case
+</p>
+
+<p style="margin-top:10px;font-weight:800">
+
+→ <span id="integrationDepartment"
+data-i18n="electricity">
+Electricity Department
+</span>
+
+</p>
+
+</div>
+
+
+<div>
+
+<div class="department">
+⚡ <span data-i18n="electricityShort">
+Electricity
+</span>
+
+<span class="connected"
+data-i18n="target">
+● Target
+</span>
+
+</div>
+
+<div class="department">
+🏥 <span data-i18n="health">
+Health
+</span>
+
+<span class="connected"
+data-i18n="available">
+● Available
+</span>
+
+</div>
+
+<div class="department">
+🏛️ <span data-i18n="municipality">
+Municipality
+</span>
+
+<span class="connected"
+data-i18n="available">
+● Available
+</span>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+<div style="
+margin-top:20px;
+padding:15px;
+background:#eef9f4;
+border:1px solid #c9ead9;
+border-radius:10px;
+color:#08734f;
+font-weight:700;
+">
+
+<span data-i18n="correctDepartment">
+✅ Correct department identified.
+</span>
+
+<br>
+
+<span data-i18n="workflowReady">
+🔄 Integration workflow ready.
+</span>
+
+</div>
+
+
+<div class="buttons">
+
+<button class="btn back"
+onclick="previousPage()"
+data-i18n="back">
+← Back
+</button>
+
+<button class="btn next"
+onclick="goToReview()"
+data-i18n="review">
+Review Complaint →
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- PAGE 6 -->
+
+<section class="page" id="page6">
+
+<div class="card">
+
+<div class="page-heading">
+
+<h2 data-i18n="reviewTitle">
+📋 Review & Submit
+</h2>
+
+<p data-i18n="reviewDesc">
+Please verify the details before submitting your complaint.
+</p>
+
+</div>
+
+
+<div class="review">
+
+<div class="review-row">
+
+<span data-i18n="citizenName">
+Citizen Name
+</span>
+
+<strong id="reviewName">-</strong>
+
+</div>
+
+
+<div class="review-row">
+
+<span data-i18n="mobileNumber">
+Mobile Number
+</span>
+
+<strong id="reviewMobile">-</strong>
+
+</div>
+
+
+<div class="review-row">
+
+<span data-i18n="reviewLocation">
+Location
+</span>
+
+<strong id="reviewLocation">-</strong>
+
+</div>
+
+
+<div class="review-row">
+
+<span data-i18n="reviewComplaint">
+Complaint
+</span>
+
+<strong id="reviewComplaint">-</strong>
+
+</div>
+
+
+<div class="review-row">
+
+<span data-i18n="aiCategoryReview">
+AI Category
+</span>
+
+<strong id="reviewCategory">
+💡 Street Light
+</strong>
+
+</div>
+
+
+<div class="review-row">
+
+<span data-i18n="priorityReview">
+Priority
+</span>
+
+<strong style="color:#c62828"
+data-i18n="high">
+🔴 High
+</strong>
+
+</div>
+
+
+<div class="review-row">
+
+<span data-i18n="departmentReview">
+Department
+</span>
+
+<strong id="reviewDepartment">
+⚡ Electricity Department
+</strong>
+
+</div>
+
+
+<div class="review-row">
+
+<span data-i18n="masterIssue">
+Master Issue
+</span>
+
+<strong>
+SC1024
+</strong>
+
+</div>
+
+</div>
+
+
+<div class="warning" id="warning6"></div>
+
+
+<div class="buttons">
+
+<button class="btn back"
+onclick="previousPage()"
+data-i18n="back">
+← Back
+</button>
+
+<button class="btn submit"
+onclick="submitComplaint()"
+data-i18n="submit">
+🚀 Submit Complaint
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- SUCCESS -->
+
+<section class="page" id="successPage">
+
+<div class="card success">
+
+<div class="success-icon">
+✓
+</div>
+
+<h2 data-i18n="successTitle">
+Complaint Submitted Successfully
+</h2>
+
+<p style="color:#718398;line-height:1.7"
+data-i18n="successDesc">
+Your complaint has been registered and routed through the Smart Civic Connect workflow.
+</p>
+
+<div class="complaint-id">
+
+<span data-i18n="complaintId">
+Complaint ID:
+</span>
+
+SCC-2026-1024
+
+</div>
+
+<p style="color:#087f83;font-weight:700">
+
+⚡ <span data-i18n="electricityDepartment">
+Electricity Department
+</span>
+
+</p>
+
+<p style="margin-top:10px;color:#718398"
+data-i18n="trackText">
+You can use this Complaint ID to track the status.
+</p>
+
+<div style="margin-top:25px">
+
+<button class="btn next"
+onclick="location.reload()"
+data-i18n="anotherComplaint">
+🏠 Submit Another Complaint
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+
+</main>
+
+
+<script>
+
+/* =====================================================
+   TRANSLATIONS
+===================================================== */
+
+const translations = {
+
+en:{
+
+logo:"Smart Civic Connect",
+service:"Smart Civic Service",
+
+smart:"Smart",
+civic:"Civic Connect",
+
+welcomeText:
+"One citizen, one interface and a connected government service journey. Report your civic issue and let our intelligent workflow guide it to the right department.",
+
+aiFeature:"🧠 AI Assisted",
+workflowFeature:"🔗 Connected Workflow",
+multiFeature:"🌐 Multilingual",
+trackingFeature:"📊 Transparent Tracking",
+
+start:"Start Service →",
+
+citizenTitle:"👤 Citizen Details",
+citizenDesc:"Please provide your basic information to continue.",
+
+fullName:"Full Name",
+mobile:"Mobile Number",
+district:"District",
+area:"Ward / Area",
+preferredLanguage:"Preferred Communication Language",
+selectLanguage:"Select Language",
+
+namePlaceholder:"Enter your full name",
+mobilePlaceholder:"Enter 10 digit mobile number",
+districtPlaceholder:"Enter district",
+areaPlaceholder:"Enter ward or area",
+
+back:"← Back",
+continue:"Continue →",
+
+reportTitle:"📝 Report Your Issue",
+reportDesc:"Describe your problem in your own words. You do not need to know the responsible department.",
+
+type:"✍️ Type",
+voice:"🎙️ Voice",
+photo:"📷 Photo",
+
+photoUploadTitle:"📷 Upload Complaint Photo",
+photoUploadDesc:"Upload a photo showing the civic issue.",
+choosePhoto:"Choose Photo",
+
+complaintDescription:"Complaint Description",
+complaintPlaceholder:"Example: Street light near our college has not been working for three days.",
+exactLocation:"Exact Location",
+locationPlaceholder:"Enter the location of the problem",
+
+categoryOptional:"Issue Category (Optional)",
+aiIdentify:"Let AI identify the category",
+
+road:"Road",
+water:"Water",
+streetLight:"Street Light",
+garbage:"Garbage",
+drainage:"Drainage",
+other:"Other",
+
+analyze:"Analyze Complaint →",
+
+aiTitle:"🤖 AI Analysis",
+aiDesc:"The system has converted the citizen's complaint into structured information.",
+aiComplete:"AI Analysis Complete",
+confidence:"Confidence",
+detectedCategory:"Detected Category",
+priority:"Priority",
+high:"🔴 High",
+department:"Recommended Department",
+location:"Location",
+relatedIssue:"🔍 Related Issue Detection",
+similarComplaints:"The system found similar complaints near the reported location.",
+masterId:"Master Issue ID:",
+relatedText:"18 related complaints → 1 Master Civic Issue",
+
+confirmIntegrate:"Confirm & Integrate →",
+
+integrationTitle:"🔗 Government Integration",
+integrationDesc:"Your issue is being prepared for routing through the connected departmental workflow.",
+hubTitle:"Smart Integration Hub",
+hubDesc:"Connecting the complaint with the responsible department.",
+available:"● Available",
+roads:"Roads",
+sanitation:"Sanitation",
+aiRouted:"AI Routed Case",
+electricity:"Electricity Department",
+electricityShort:"Electricity",
+target:"● Target",
+health:"Health",
+municipality:"Municipality",
+correctDepartment:"✅ Correct department identified.",
+workflowReady:"🔄 Integration workflow ready.",
+
+review:"Review Complaint →",
+
+reviewTitle:"📋 Review & Submit",
+reviewDesc:"Please verify the details before submitting your complaint.",
+citizenName:"Citizen Name",
+mobileNumber:"Mobile Number",
+reviewLocation:"Location",
+reviewComplaint:"Complaint",
+aiCategoryReview:"AI Category",
+priorityReview:"Priority",
+departmentReview:"Department",
+masterIssue:"Master Issue",
+
+submit:"🚀 Submit Complaint",
+
+successTitle:"Complaint Submitted Successfully",
+successDesc:"Your complaint has been registered and routed through the Smart Civic Connect workflow.",
+complaintId:"Complaint ID:",
+electricityDepartment:"Electricity Department",
+trackText:"You can use this Complaint ID to track the status.",
+anotherComplaint:"🏠 Submit Another Complaint",
+
+warningCitizen:"⚠️ Please fill all required citizen details before continuing.",
+warningMobile:"⚠️ Please enter a valid 10-digit mobile number.",
+warningComplaint:"⚠️ Please describe your complaint and provide the problem location.",
+warningReview:"⚠️ Please review all details before submitting.",
+
+microphone:"🎙️ Please turn on your microphone and allow microphone permission.",
+listening:"🎙️ Listening... Please speak your complaint.",
+voiceNotSupported:"⚠️ Voice input is not supported in this browser.",
+voiceError:"⚠️ Microphone permission is required for voice input.",
+
+languageChanged:"Language changed to English."
+
+},
+
+ta:{
+
+logo:"ஸ்மார்ட் சிவிக் கனெக்ட்",
+service:"ஸ்மார்ட் குடிமக்கள் சேவை",
+
+smart:"ஸ்மார்ட்",
+civic:"சிவிக் கனெக்ட்",
+
+welcomeText:
+"ஒரு குடிமகன், ஒரு இடைமுகம் மற்றும் இணைக்கப்பட்ட அரசு சேவை பயணம். உங்கள் குடிமக்கள் பிரச்சினையை பதிவு செய்யுங்கள். எங்கள் புத்திசாலியான செயல்முறை அதை சரியான துறைக்கு அனுப்பும்.",
+
+aiFeature:"🧠 AI உதவியுடன்",
+workflowFeature:"🔗 இணைக்கப்பட்ட செயல்முறை",
+multiFeature:"🌐 பல மொழி வசதி",
+trackingFeature:"📊 வெளிப்படையான கண்காணிப்பு",
+
+start:"சேவையை தொடங்குங்கள் →",
+
+citizenTitle:"👤 குடிமக்கள் விவரங்கள்",
+citizenDesc:"தொடர உங்கள் அடிப்படை தகவல்களை வழங்கவும்.",
+
+fullName:"முழு பெயர்",
+mobile:"மொபைல் எண்",
+district:"மாவட்டம்",
+area:"வார்டு / பகுதி",
+preferredLanguage:"விருப்பமான தொடர்பு மொழி",
+selectLanguage:"மொழியை தேர்ந்தெடுக்கவும்",
+
+namePlaceholder:"உங்கள் முழு பெயரை உள்ளிடவும்",
+mobilePlaceholder:"10 இலக்க மொபைல் எண்ணை உள்ளிடவும்",
+districtPlaceholder:"மாவட்டத்தை உள்ளிடவும்",
+areaPlaceholder:"வார்டு அல்லது பகுதியை உள்ளிடவும்",
+
+back:"← பின்செல்",
+continue:"தொடரவும் →",
+
+reportTitle:"📝 உங்கள் பிரச்சினையை பதிவு செய்யுங்கள்",
+reportDesc:"உங்கள் பிரச்சினையை உங்கள் சொந்த வார்த்தைகளில் விவரிக்கவும். எந்த துறைக்கு அனுப்ப வேண்டும் என்பதை நீங்கள் தெரிந்து கொள்ள வேண்டியதில்லை.",
+
+type:"✍️ தட்டச்சு",
+voice:"🎙️ குரல்",
+photo:"📷 புகைப்படம்",
+
+photoUploadTitle:"📷 புகார் புகைப்படத்தை பதிவேற்றவும்",
+photoUploadDesc:"குடிமக்கள் பிரச்சினையை காட்டும் புகைப்படத்தை பதிவேற்றவும்.",
+choosePhoto:"புகைப்படத்தை தேர்ந்தெடுக்கவும்",
+
+complaintDescription:"புகார் விவரம்",
+complaintPlaceholder:"உதாரணம்: எங்கள் கல்லூரிக்கு அருகில் உள்ள தெருவிளக்கு மூன்று நாட்களாக வேலை செய்யவில்லை.",
+exactLocation:"சரியான இடம்",
+locationPlaceholder:"பிரச்சினை ஏற்பட்ட இடத்தை உள்ளிடவும்",
+
+categoryOptional:"பிரச்சினை வகை (விருப்பம்)",
+aiIdentify:"AI பிரச்சினை வகையை கண்டறியட்டும்",
+
+road:"சாலை",
+water:"குடிநீர்",
+streetLight:"தெருவிளக்கு",
+garbage:"குப்பை",
+drainage:"வடிகால்",
+other:"மற்றவை",
+
+analyze:"புகாரை பகுப்பாய்வு செய்க →",
+
+aiTitle:"🤖 AI பகுப்பாய்வு",
+aiDesc:"குடிமக்களின் புகார் கட்டமைக்கப்பட்ட தகவலாக மாற்றப்பட்டுள்ளது.",
+aiComplete:"AI பகுப்பாய்வு முடிந்தது",
+confidence:"நம்பகத்தன்மை",
+detectedCategory:"கண்டறியப்பட்ட வகை",
+priority:"முன்னுரிமை",
+high:"🔴 அதிகம்",
+department:"பரிந்துரைக்கப்பட்ட துறை",
+location:"இடம்",
+relatedIssue:"🔍 தொடர்புடைய பிரச்சினை கண்டறிதல்",
+similarComplaints:"புகார் செய்யப்பட்ட இடத்திற்கு அருகில் இதே போன்ற புகார்கள் கண்டறியப்பட்டுள்ளன.",
+masterId:"முதன்மை பிரச்சினை ID:",
+relatedText:"18 தொடர்புடைய புகார்கள் → 1 முதன்மை குடிமக்கள் பிரச்சினை",
+
+confirmIntegrate:"உறுதிப்படுத்தி இணைக்கவும் →",
+
+integrationTitle:"🔗 அரசு துறை ஒருங்கிணைப்பு",
+integrationDesc:"உங்கள் பிரச்சினை சரியான அரசு துறைக்கு அனுப்ப தயாராகிறது.",
+hubTitle:"ஸ்மார்ட் ஒருங்கிணைப்பு மையம்",
+hubDesc:"புகாரை பொறுப்பான துறையுடன் இணைக்கிறது.",
+available:"● கிடைக்கிறது",
+roads:"சாலை",
+sanitation:"சுகாதாரம் / தூய்மை",
+aiRouted:"AI மூலம் அனுப்பப்பட்ட வழக்கு",
+electricity:"மின்சாரத் துறை",
+electricityShort:"மின்சாரம்",
+target:"● இலக்கு",
+health:"சுகாதாரம்",
+municipality:"நகராட்சி",
+correctDepartment:"✅ சரியான துறை கண்டறியப்பட்டது.",
+workflowReady:"🔄 ஒருங்கிணைப்பு செயல்முறை தயாராக உள்ளது.",
+
+review:"புகாரை மதிப்பாய்வு செய்க →",
+
+reviewTitle:"📋 மதிப்பாய்வு & சமர்ப்பிப்பு",
+reviewDesc:"புகாரை சமர்ப்பிக்கும் முன் அனைத்து விவரங்களையும் சரிபார்க்கவும்.",
+citizenName:"குடிமக்கள் பெயர்",
+mobileNumber:"மொபைல் எண்",
+reviewLocation:"இடம்",
+reviewComplaint:"புகார்",
+aiCategoryReview:"AI வகை",
+priorityReview:"முன்னுரிமை",
+departmentReview:"துறை",
+masterIssue:"முதன்மை பிரச்சினை",
+
+submit:"🚀 புகாரை சமர்ப்பிக்கவும்",
+
+successTitle:"புகார் வெற்றிகரமாக சமர்ப்பிக்கப்பட்டது",
+successDesc:"உங்கள் புகார் பதிவு செய்யப்பட்டு Smart Civic Connect செயல்முறை மூலம் சரியான துறைக்கு அனுப்பப்பட்டுள்ளது.",
+complaintId:"புகார் ID:",
+electricityDepartment:"மின்சாரத் துறை",
+trackText:"இந்த புகார் ID-ஐ பயன்படுத்தி புகாரின் நிலையை கண்காணிக்கலாம்.",
+anotherComplaint:"🏠 மற்றொரு புகாரை பதிவு செய்யவும்",
+
+warningCitizen:"⚠️ தொடர்வதற்கு தேவையான அனைத்து குடிமக்கள் விவரங்களையும் நிரப்பவும்.",
+warningMobile:"⚠️ சரியான 10 இலக்க மொபைல் எண்ணை உள்ளிடவும்.",
+warningComplaint:"⚠️ உங்கள் புகாரை விவரித்து பிரச்சினை ஏற்பட்ட இடத்தை உள்ளிடவும்.",
+warningReview:"⚠️ சமர்ப்பிக்கும் முன் அனைத்து விவரங்களையும் சரிபார்க்கவும்.",
+
+microphone:"🎙️ உங்கள் மைக்ரோஃபோனை இயக்கி, மைக்ரோஃபோன் அனுமதியை வழங்கவும்.",
+listening:"🎙️ கேட்கிறது... உங்கள் புகாரை பேசுங்கள்.",
+voiceNotSupported:"⚠️ இந்த உலாவியில் குரல் உள்ளீடு ஆதரிக்கப்படவில்லை.",
+voiceError:"⚠️ குரல் உள்ளீட்டிற்கு மைக்ரோஃபோன் அனுமதி தேவை.",
+
+languageChanged:"மொழி தமிழாக மாற்றப்பட்டது."
+
+},
+
+hi:{
+
+logo:"स्मार्ट सिविक कनेक्ट",
+service:"स्मार्ट नागरिक सेवा",
+
+smart:"स्मार्ट",
+civic:"सिविक कनेक्ट",
+
+welcomeText:
+"एक नागरिक, एक इंटरफेस और एक जुड़ी हुई सरकारी सेवा यात्रा। अपनी नागरिक समस्या दर्ज करें और हमारी बुद्धिमान प्रक्रिया इसे सही विभाग तक पहुंचाएगी।",
+
+aiFeature:"🧠 AI सहायता",
+workflowFeature:"🔗 जुड़ी हुई प्रक्रिया",
+multiFeature:"🌐 बहुभाषी",
+trackingFeature:"📊 पारदर्शी ट्रैकिंग",
+
+start:"सेवा शुरू करें →",
+
+citizenTitle:"👤 नागरिक विवरण",
+citizenDesc:"जारी रखने के लिए अपनी मूल जानकारी दें।",
+
+fullName:"पूरा नाम",
+mobile:"मोबाइल नंबर",
+district:"जिला",
+area:"वार्ड / क्षेत्र",
+preferredLanguage:"पसंदीदा संचार भाषा",
+selectLanguage:"भाषा चुनें",
+
+namePlaceholder:"अपना पूरा नाम दर्ज करें",
+mobilePlaceholder:"10 अंकों का मोबाइल नंबर दर्ज करें",
+districtPlaceholder:"जिला दर्ज करें",
+areaPlaceholder:"वार्ड या क्षेत्र दर्ज करें",
+
+back:"← वापस",
+continue:"जारी रखें →",
+
+reportTitle:"📝 अपनी समस्या दर्ज करें",
+reportDesc:"अपनी समस्या अपने शब्दों में बताएं। आपको जिम्मेदार विभाग जानने की आवश्यकता नहीं है।",
+
+type:"✍️ टाइप",
+voice:"🎙️ आवाज़",
+photo:"📷 फोटो",
+
+photoUploadTitle:"📷 शिकायत की फोटो अपलोड करें",
+photoUploadDesc:"नागरिक समस्या दिखाने वाली फोटो अपलोड करें।",
+choosePhoto:"फोटो चुनें",
+
+complaintDescription:"शिकायत विवरण",
+complaintPlaceholder:"उदाहरण: हमारे कॉलेज के पास की स्ट्रीट लाइट तीन दिनों से काम नहीं कर रही है।",
+exactLocation:"सटीक स्थान",
+locationPlaceholder:"समस्या का स्थान दर्ज करें",
+
+categoryOptional:"समस्या की श्रेणी (वैकल्पिक)",
+aiIdentify:"AI को श्रेणी पहचानने दें",
+
+road:"सड़क",
+water:"पानी",
+streetLight:"स्ट्रीट लाइट",
+garbage:"कचरा",
+drainage:"जल निकासी",
+other:"अन्य",
+
+analyze:"शिकायत का विश्लेषण करें →",
+
+aiTitle:"🤖 AI विश्लेषण",
+aiDesc:"सिस्टम ने नागरिक की शिकायत को संरचित जानकारी में बदल दिया है।",
+aiComplete:"AI विश्लेषण पूरा हुआ",
+confidence:"विश्वास स्तर",
+detectedCategory:"पहचानी गई श्रेणी",
+priority:"प्राथमिकता",
+high:"🔴 उच्च",
+department:"अनुशंसित विभाग",
+location:"स्थान",
+relatedIssue:"🔍 संबंधित समस्या पहचान",
+similarComplaints:"रिपोर्ट किए गए स्थान के पास समान शिकायतें मिली हैं।",
+masterId:"मास्टर समस्या ID:",
+relatedText:"18 संबंधित शिकायतें → 1 मास्टर नागरिक समस्या",
+
+confirmIntegrate:"पुष्टि करें और जोड़ें →",
+
+integrationTitle:"🔗 सरकारी विभाग एकीकरण",
+integrationDesc:"आपकी समस्या को सही विभाग तक भेजने के लिए तैयार किया जा रहा है।",
+hubTitle:"स्मार्ट इंटीग्रेशन हब",
+hubDesc:"शिकायत को जिम्मेदार विभाग से जोड़ा जा रहा है।",
+available:"● उपलब्ध",
+roads:"सड़क",
+sanitation:"स्वच्छता",
+aiRouted:"AI द्वारा भेजा गया मामला",
+electricity:"बिजली विभाग",
+electricityShort:"बिजली",
+target:"● लक्ष्य",
+health:"स्वास्थ्य",
+municipality:"नगरपालिका",
+correctDepartment:"✅ सही विभाग की पहचान हुई।",
+workflowReady:"🔄 एकीकरण प्रक्रिया तैयार है।",
+
+review:"शिकायत की समीक्षा करें →",
+
+reviewTitle:"📋 समीक्षा और जमा करें",
+reviewDesc:"शिकायत जमा करने से पहले सभी विवरणों की जांच करें।",
+citizenName:"नागरिक का नाम",
+mobileNumber:"मोबाइल नंबर",
+reviewLocation:"स्थान",
+reviewComplaint:"शिकायत",
+aiCategoryReview:"AI श्रेणी",
+priorityReview:"प्राथमिकता",
+departmentReview:"विभाग",
+masterIssue:"मास्टर समस्या",
+
+submit:"🚀 शिकायत जमा करें",
+
+successTitle:"शिकायत सफलतापूर्वक जमा हुई",
+successDesc:"आपकी शिकायत दर्ज कर ली गई है और Smart Civic Connect प्रक्रिया के माध्यम से सही विभाग को भेज दी गई है।",
+complaintId:"शिकायत ID:",
+electricityDepartment:"बिजली विभाग",
+trackText:"इस शिकायत ID से आप अपनी शिकायत की स्थिति देख सकते हैं।",
+anotherComplaint:"🏠 दूसरी शिकायत दर्ज करें",
+
+warningCitizen:"⚠️ जारी रखने से पहले सभी आवश्यक नागरिक विवरण भरें।",
+warningMobile:"⚠️ सही 10 अंकों का मोबाइल नंबर दर्ज करें।",
+warningComplaint:"⚠️ अपनी शिकायत और समस्या का स्थान दर्ज करें।",
+warningReview:"⚠️ जमा करने से पहले सभी विवरणों की जांच करें।",
+
+microphone:"🎙️ अपना माइक्रोफ़ोन चालू करें और माइक्रोफ़ोन की अनुमति दें।",
+listening:"🎙️ सुन रहा है... अपनी शिकायत बोलें।",
+voiceNotSupported:"⚠️ इस ब्राउज़र में आवाज़ इनपुट समर्थित नहीं है।",
+voiceError:"⚠️ आवाज़ इनपुट के लिए माइक्रोफ़ोन अनुमति आवश्यक है।",
+
+languageChanged:"भाषा हिन्दी में बदल दी गई है।"
+
+},
+
+mr:{
+
+logo:"स्मार्ट सिविक कनेक्ट",
+service:"स्मार्ट नागरिक सेवा",
+
+smart:"स्मार्ट",
+civic:"सिविक कनेक्ट",
+
+welcomeText:
+"एक नागरिक, एक इंटरफेस आणि जोडलेली सरकारी सेवा प्रक्रिया. तुमची नागरी समस्या नोंदवा आणि आमची बुद्धिमान प्रक्रिया ती योग्य विभागाकडे पाठवेल.",
+
+aiFeature:"🧠 AI सहाय्य",
+workflowFeature:"🔗 जोडलेली प्रक्रिया",
+multiFeature:"🌐 बहुभाषिक",
+trackingFeature:"📊 पारदर्शक ट्रॅकिंग",
+
+start:"सेवा सुरू करा →",
+
+citizenTitle:"👤 नागरिकांची माहिती",
+citizenDesc:"पुढे जाण्यासाठी तुमची मूलभूत माहिती द्या.",
+
+fullName:"पूर्ण नाव",
+mobile:"मोबाईल नंबर",
+district:"जिल्हा",
+area:"वॉर्ड / परिसर",
+preferredLanguage:"पसंतीची संपर्क भाषा",
+selectLanguage:"भाषा निवडा",
+
+namePlaceholder:"तुमचे पूर्ण नाव टाका",
+mobilePlaceholder:"10 अंकी मोबाईल नंबर टाका",
+districtPlaceholder:"जिल्हा टाका",
+areaPlaceholder:"वॉर्ड किंवा परिसर टाका",
+
+back:"← मागे",
+continue:"पुढे जा →",
+
+reportTitle:"📝 तुमची समस्या नोंदवा",
+reportDesc:"तुमची समस्या तुमच्या स्वतःच्या शब्दांत सांगा. तुम्हाला जबाबदार विभाग माहित असणे आवश्यक नाही.",
+
+type:"✍️ टाइप",
+voice:"🎙️ आवाज",
+photo:"📷 फोटो",
+
+photoUploadTitle:"📷 तक्रारीचा फोटो अपलोड करा",
+photoUploadDesc:"नागरी समस्या दाखवणारा फोटो अपलोड करा.",
+choosePhoto:"फोटो निवडा",
+
+complaintDescription:"तक्रारीचे वर्णन",
+complaintPlaceholder:"उदाहरण: आमच्या कॉलेजजवळील स्ट्रीट लाईट तीन दिवसांपासून बंद आहे.",
+exactLocation:"अचूक ठिकाण",
+locationPlaceholder:"समस्येचे ठिकाण टाका",
+
+categoryOptional:"समस्येचा प्रकार (ऐच्छिक)",
+aiIdentify:"AI ला समस्या प्रकार ओळखू द्या",
+
+road:"रस्ता",
+water:"पाणी",
+streetLight:"स्ट्रीट लाईट",
+garbage:"कचरा",
+drainage:"ड्रेनेज",
+other:"इतर",
+
+analyze:"तक्रारीचे विश्लेषण करा →",
+
+aiTitle:"🤖 AI विश्लेषण",
+aiDesc:"सिस्टमने नागरिकांच्या तक्रारीचे संरचित माहितीत रूपांतर केले आहे.",
+aiComplete:"AI विश्लेषण पूर्ण",
+confidence:"विश्वास",
+detectedCategory:"ओळखलेला प्रकार",
+priority:"प्राधान्य",
+high:"🔴 उच्च",
+department:"शिफारस केलेला विभाग",
+location:"ठिकाण",
+relatedIssue:"🔍 संबंधित समस्या शोध",
+similarComplaints:"नोंदवलेल्या ठिकाणाजवळ समान तक्रारी आढळल्या.",
+masterId:"मास्टर समस्या ID:",
+relatedText:"18 संबंधित तक्रारी → 1 मास्टर नागरी समस्या",
+
+confirmIntegrate:"पुष्टी करा आणि जोडा →",
+
+integrationTitle:"🔗 सरकारी विभाग एकत्रीकरण",
+integrationDesc:"तुमची समस्या योग्य विभागाकडे पाठवण्यासाठी तयार केली जात आहे.",
+hubTitle:"स्मार्ट इंटिग्रेशन हब",
+hubDesc:"तक्रार संबंधित विभागाशी जोडली जात आहे.",
+available:"● उपलब्ध",
+roads:"रस्ते",
+sanitation:"स्वच्छता",
+aiRouted:"AI द्वारे पाठवलेले प्रकरण",
+electricity:"वीज विभाग",
+electricityShort:"वीज",
+target:"● लक्ष्य",
+health:"आरोग्य",
+municipality:"नगरपालिका",
+correctDepartment:"✅ योग्य विभाग ओळखला गेला.",
+workflowReady:"🔄 एकत्रीकरण प्रक्रिया तयार आहे.",
+
+review:"तक्रारीचे पुनरावलोकन करा →",
+
+reviewTitle:"📋 पुनरावलोकन आणि सबमिट",
+reviewDesc:"तक्रार सबमिट करण्यापूर्वी सर्व माहिती तपासा.",
+citizenName:"नागरिकाचे नाव",
+mobileNumber:"मोबाईल नंबर",
+reviewLocation:"ठिकाण",
+reviewComplaint:"तक्रार",
+aiCategoryReview:"AI प्रकार",
+priorityReview:"प्राधान्य",
+departmentReview:"विभाग",
+masterIssue:"मास्टर समस्या",
+
+submit:"🚀 तक्रार सबमिट करा",
+
+successTitle:"तक्रार यशस्वीरित्या सबमिट झाली",
+successDesc:"तुमची तक्रार नोंदवली गेली आहे आणि Smart Civic Connect प्रक्रियेद्वारे योग्य विभागाकडे पाठवली गेली आहे.",
+complaintId:"तक्रार ID:",
+electricityDepartment:"वीज विभाग",
+trackText:"या तक्रार ID चा वापर करून तुम्ही तक्रारीची स्थिती तपासू शकता.",
+anotherComplaint:"🏠 दुसरी तक्रार नोंदवा",
+
+warningCitizen:"⚠️ पुढे जाण्यापूर्वी सर्व आवश्यक नागरिक माहिती भरा.",
+warningMobile:"⚠️ योग्य 10 अंकी मोबाईल नंबर टाका.",
+warningComplaint:"⚠️ तुमची तक्रार आणि समस्येचे ठिकाण टाका.",
+warningReview:"⚠️ सबमिट करण्यापूर्वी सर्व माहिती तपासा.",
+
+microphone:"🎙️ तुमचा मायक्रोफोन सुरू करा आणि मायक्रोफोनची परवानगी द्या.",
+listening:"🎙️ ऐकत आहे... तुमची तक्रार बोला.",
+voiceNotSupported:"⚠️ या ब्राउझरमध्ये आवाज इनपुट समर्थित नाही.",
+voiceError:"⚠️ आवाज इनपुटसाठी मायक्रोफोनची परवानगी आवश्यक आहे.",
+
+languageChanged:"भाषा मराठीत बदलली आहे."
+
+}
+
+};
+
+
+/* =====================================================
+   CURRENT LANGUAGE
+===================================================== */
+
+let currentLanguage="en";
+let currentPage=1;
+const totalPages=6;
+
+
+/* =====================================================
+   CHANGE LANGUAGE
+===================================================== */
+
+function changeLanguage(lang){
+
+    currentLanguage=lang;
+
+    const t=translations[lang];
+
+    document.documentElement.lang=lang;
+
+    /* normal text */
+
+    document.querySelectorAll("[data-i18n]")
+    .forEach(element=>{
+
+        const key=element.getAttribute("data-i18n");
+
+        if(t[key]){
+            element.innerHTML=t[key];
+        }
+
+    });
+
+
+    /* placeholders */
+
+    document.querySelectorAll("[data-placeholder]")
+    .forEach(element=>{
+
+        const key=element.getAttribute("data-placeholder");
+
+        if(t[key]){
+            element.placeholder=t[key];
+        }
+
+    });
+
+
+    /* update warnings */
+
+    updateWarnings();
+
+
+    /* update dynamic AI text */
+
+    updateDynamicLanguage();
+
+
+    /* step */
+
+    updateProgress();
+
+
+    /* popup */
+
+    const message=document.getElementById("languageMessage");
+
+    message.innerText=t.languageChanged;
+    message.style.display="block";
+
+    setTimeout(()=>{
+        message.style.display="none";
+    },2000);
+
+}
+
+
+/* =====================================================
+   WARNING TEXT
+===================================================== */
+
+function updateWarnings(){
+
+    const t=translations[currentLanguage];
+
+    document.getElementById("warning2").innerText=t.warningCitizen;
+    document.getElementById("warning3").innerText=t.warningComplaint;
+    document.getElementById("warning4").innerText=t.warningReview;
+    document.getElementById("warning6").innerText=t.warningReview;
+
+}
+
+
+/* =====================================================
+   DYNAMIC LANGUAGE
+===================================================== */
+
+function updateDynamicLanguage(){
+
+    const t=translations[currentLanguage];
+
+    const category=document.getElementById("category").value;
+
+    if(category){
+
+        const categoryNames={
+            road:t.road,
+            water:t.water,
+            streetlight:t.streetLight,
+            garbage:t.garbage,
+            drainage:t.drainage,
+            other:t.other
+        };
+
+        document.getElementById("aiCategory").innerText=
+            "💡 "+categoryNames[category];
+
+        document.getElementById("reviewCategory").innerText=
+            "💡 "+categoryNames[category];
+
+    }
+
+}
+
+
+/* =====================================================
+   PAGE MANAGEMENT
+===================================================== */
+
+function showPage(pageNumber){
+
+    document.querySelectorAll(".page")
+    .forEach(page=>{
+        page.classList.remove("active");
+    });
+
+    const page=document.getElementById("page"+pageNumber);
+
+    if(page){
+        page.classList.add("active");
+    }
+
+    currentPage=pageNumber;
+
+    updateProgress();
+
+    window.scrollTo({
+        top:0,
+        behavior:"smooth"
+    });
+
+}
+
+
+function nextPage(fromPage){
+
+    showPage(fromPage+1);
+
+}
+
+
+function previousPage(){
+
+    if(currentPage>1){
+        showPage(currentPage-1);
+    }
+
+}
+
+
+/* =====================================================
+   PROGRESS
+===================================================== */
+
+function updateProgress(){
+
+    const percentage=(currentPage/totalPages)*100;
+
+    document.getElementById("progressFill")
+    .style.width=percentage+"%";
+
+    const step=document.getElementById("stepText");
+
+    const stepWords={
+        en:"Step "+currentPage+" of "+totalPages,
+        ta:"படி "+currentPage+" / "+totalPages,
+        hi:"चरण "+currentPage+" / "+totalPages,
+        mr:"पायरी "+currentPage+" / "+totalPages
+    };
+
+    step.innerText=stepWords[currentLanguage];
+
+}
+
+
+/* =====================================================
+   PAGE 2 VALIDATION
+===================================================== */
+
+function validatePage2(){
+
+    const t=translations[currentLanguage];
+
+    const name=document.getElementById("name").value.trim();
+    const mobile=document.getElementById("mobile").value.trim();
+    const district=document.getElementById("district").value.trim();
+    const area=document.getElementById("area").value.trim();
+
+    const warning=document.getElementById("warning2");
+
+    if(
+        name==="" ||
+        mobile==="" ||
+        district==="" ||
+        area===""
+    ){
+
+        warning.innerText=t.warningCitizen;
+        warning.classList.add("show");
+        return;
+
+    }
+
+    if(!/^[0-9]{10}$/.test(mobile)){
+
+        warning.innerText=t.warningMobile;
+        warning.classList.add("show");
+        return;
+
+    }
+
+    warning.classList.remove("show");
+
+    showPage(3);
+
+}
+
+
+/* =====================================================
+   PAGE 3 VALIDATION
+===================================================== */
+
+function validatePage3(){
+
+    const t=translations[currentLanguage];
+
+    const complaint=document.getElementById("complaint")
+    .value.trim();
+
+    const location=document.getElementById("complaintLocation")
+    .value.trim();
+
+    const warning=document.getElementById("warning3");
+
+    if(
+        complaint==="" ||
+        location===""
+    ){
+
+        warning.innerText=t.warningComplaint;
+        warning.classList.add("show");
+        return;
+
+    }
+
+    warning.classList.remove("show");
+
+    document.getElementById("aiLocation").innerText=
+        "📍 "+location;
+
+    updateDynamicLanguage();
+
+    showPage(4);
+
+}
+
+
+/* =====================================================
+   OPTION SELECT
+===================================================== */
+
+function selectOption(element){
+
+    document.querySelectorAll(".option")
+    .forEach(option=>{
+        option.classList.remove("active");
+    });
+
+    element.classList.add("active");
+
+}
+
+
+/* =====================================================
+   VOICE INPUT
+===================================================== */
+
+function voiceInput(){
+
+    const t=translations[currentLanguage];
+
+    selectOption(
+        document.querySelectorAll(".option")[1]
+    );
+
+    const status=document.getElementById("voiceStatus");
+
+    status.innerText=t.microphone;
+    status.classList.add("show");
+
+    if(!("webkitSpeechRecognition" in window) &&
+       !("SpeechRecognition" in window)){
+
+        status.innerText=t.voiceNotSupported;
+        return;
+
+    }
+
+    const SpeechRecognition=
+        window.SpeechRecognition ||
+        window.webkitSpeechRecognition;
+
+    const recognition=new SpeechRecognition();
+
+    recognition.lang={
+        en:"en-IN",
+        ta:"ta-IN",
+        hi:"hi-IN",
+        mr:"mr-IN"
+    }[currentLanguage];
+
+    recognition.interimResults=false;
+    recognition.continuous=false;
+
+    recognition.onstart=function(){
+
+        status.innerText=t.listening;
+
+    };
+
+    recognition.onresult=function(event){
+
+        const text=event.results[0][0].transcript;
+
+        document.getElementById("complaint").value=text;
+
+        status.innerText="✅ "+text;
+
+    };
+
+    recognition.onerror=function(){
+
+        status.innerText=t.voiceError;
+
+    };
+
+    recognition.onend=function(){
+
+        setTimeout(()=>{
+            status.classList.remove("show");
+        },3000);
+
+    };
+
+    try{
+
+        recognition.start();
+
+    }catch(error){
+
+        status.innerText=t.voiceError;
+
+    }
+
+}
+
+
+/* =====================================================
+   PHOTO INPUT
+===================================================== */
+
+function photoInput(){
+
+    selectOption(
+        document.querySelectorAll(".option")[2]
+    );
+
+    const photoArea=document.getElementById("photoArea");
+
+    photoArea.classList.add("show");
+
+}
+
+
+/* =====================================================
+   PHOTO PREVIEW
+===================================================== */
+
+function previewPhoto(event){
+
+    const file=event.target.files[0];
+
+    if(!file)return;
+
+    const preview=document.getElementById("photoPreview");
+
+    preview.src=URL.createObjectURL(file);
+
+    preview.style.display="block";
+
+}
+
+
+/* =====================================================
+   REVIEW
+===================================================== */
+
+function goToReview(){
+
+    const t=translations[currentLanguage];
+
+    document.getElementById("reviewName").innerText=
+        document.getElementById("name").value;
+
+    document.getElementById("reviewMobile").innerText=
+        document.getElementById("mobile").value;
+
+    document.getElementById("reviewLocation").innerText=
+        document.getElementById("complaintLocation").value;
+
+    document.getElementById("reviewComplaint").innerText=
+        document.getElementById("complaint").value;
+
+    const category=
+        document.getElementById("category").value;
+
+    const categoryNames={
+
+        road:t.road,
+        water:t.water,
+        streetlight:t.streetLight,
+        garbage:t.garbage,
+        drainage:t.drainage,
+        other:t.other
+
+    };
+
+    if(category){
+
+        document.getElementById("reviewCategory")
+        .innerText="💡 "+categoryNames[category];
+
+    }
+
+    showPage(6);
+
+}
+
+
+/* =====================================================
+   SUBMIT
+===================================================== */
+
+function submitComplaint(){
+
+    const warning=document.getElementById("warning6");
+
+    if(
+        document.getElementById("reviewName").innerText==="-"
+    ){
+
+        warning.classList.add("show");
+        return;
+
+    }
+
+    warning.classList.remove("show");
+
+    document.querySelectorAll(".page")
+    .forEach(page=>{
+        page.classList.remove("active");
+    });
+
+    document.getElementById("successPage")
+    .classList.add("active");
+
+    document.getElementById("progressFill")
+    .style.width="100%";
+
+    const completed={
+        en:"Completed ✓",
+        ta:"முடிந்தது ✓",
+        hi:"पूर्ण ✓",
+        mr:"पूर्ण ✓"
+    };
+
+    document.getElementById("stepText")
+    .innerText=completed[currentLanguage];
+
+    window.scrollTo({
+        top:0,
+        behavior:"smooth"
+    });
+
+}
+
+
+/* =====================================================
+   CATEGORY CHANGE
+===================================================== */
+
+document.getElementById("category")
+.addEventListener("change",function(){
+
+    updateDynamicLanguage();
+
+});
+
+
+/* =====================================================
+   INITIAL
+===================================================== */
+
+changeLanguage("en");
+
+</script>
+
+</body>
+</html>
